@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Currency Converter</title>
+    <style>
+        body {
+            font-family: Arial;
+            text-align: center;
+            padding: 40px;
+        }
+        select, input, button {
+            padding: 10px;
+            margin: 10px;
+        }
+        #result {
+            margin-top: 20px;
+            font-size: 18px;
+            color: darkblue;
+        }
+    </style>
+</head>
+<body>
+    <h2>Currency Converter</h2>
+    <label>Amount:</label><br>
+    <input type="number" id="amount" placeholder="Enter amount"><br>
+
+    <label>From:</label>
+    <select id="fromCurrency">
+        <option value="USD">USD ($)</option>
+        <option value="EUR">EUR (€)</option>
+        <option value="INR">INR (₹)</option>
+        <option value="GBP">GBP (£)</option>
+    </select>
+
+    <label>To:</label>
+    <select id="toCurrency">
+        <option value="USD">USD ($)</option>
+        <option value="EUR">EUR (€)</option>
+        <option value="INR">INR (₹)</option>
+        <option value="GBP">GBP (£)</option>
+    </select><br>
+    <button onclick="convertCurrency()">Convert</button>
+    <div id="result"></div>
+
+    <script>
+        const exchangeRates = {
+            USD: { USD: 1, EUR: 0.93, INR: 83.2, GBP: 0.79 },
+            EUR: { USD: 1.07, EUR: 1, INR: 89.4, GBP: 0.85 },
+            INR: { USD: 0.012, EUR: 0.011, INR: 1, GBP: 0.0095 },
+            GBP: { USD: 1.26, EUR: 1.18, INR: 105.4, GBP: 1 }
+        };
+
+        function convertCurrency() {
+            let amount = parseFloat(document.getElementById('amount').value);
+            let from = document.getElementById('fromCurrency').value;
+            let to = document.getElementById('toCurrency').value;
+            let resultBox = document.getElementById('result');
+
+            if (!isNaN(amount)) {
+                let rate = exchangeRates[from][to];
+                let converted = amount * rate;
+                resultBox.innerHTML = `${amount} ${from} = <b>${converted.toFixed(2)} ${to}</b>`;
+            } else {
+                resultBox.innerHTML = "Enter a valid amount.";
+            }
+        }
+    </script>
+</body>
+</html>
